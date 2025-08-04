@@ -14,7 +14,6 @@ import org.springframework.data.elasticsearch.annotations.FieldType;
 @SuperBuilder
 @Setter
 @Getter
-@Document(indexName = "users")
 public abstract class User extends BaseDocument{
 
     @Field(type = FieldType.Text)
@@ -28,4 +27,7 @@ public abstract class User extends BaseDocument{
 
     @Field(type = FieldType.Text)
     private String password;
+
+    @Field(type = FieldType.Text)
+    private Role role;
 }

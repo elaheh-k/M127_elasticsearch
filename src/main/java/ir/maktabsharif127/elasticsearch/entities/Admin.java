@@ -10,7 +10,7 @@ import org.springframework.data.elasticsearch.annotations.Document;
 @SuperBuilder
 @Getter
 @Setter
-@Document(indexName = "users")
+@Document(indexName = "admins")
 public class Admin extends User{
 
 }
