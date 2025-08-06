@@ -1,9 +1,6 @@
 package ir.maktabsharif127.elasticsearch.entities;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.elasticsearch.annotations.*;
 
@@ -13,6 +10,7 @@ import org.springframework.data.elasticsearch.annotations.*;
 @Getter
 @Setter
 @Document(indexName = "products")
+@ToString
 public class Product extends BaseDocument{
 
     @Field(type = FieldType.Keyword)

@@ -8,10 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface CustomerRepository extends BaseRepository<Customer> {
-
-
-    Optional<Customer> findByUsernameAndPassword(String username, String password);
+public interface CustomerRepository extends UserRepository<Customer> {
 
     @Query("""
             {

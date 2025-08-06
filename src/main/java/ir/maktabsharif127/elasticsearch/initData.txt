@@ -1,0 +1,45 @@
+ ConfigurableApplicationContext run = SpringApplication.run(M127ElasticsearchApplication.class, args);
+        CustomOrderRepository customOrderRepos = run.getBean(CustomOrderRepository.class);
+        OrderRepository orderRepository = run.getBean(OrderRepository.class);
+        CustomerRepository customerRepos = run.getBean(CustomerRepository.class);
+        ProductRepository productRepo = run.getBean(ProductRepository.class);
+        Random random = new Random();
+
+        Customer customer;
+        for (int i = 1; i <21; i++) {
+            customer = Customer.builder()
+                    .id(0L+i)
+                    .firstName(faker.name().firstName())
+                    .lastName(faker.name().lastName())
+                    .username(faker.name().username())
+                    .password("123")
+                    .birthDate(LocalDate.of(random.nextInt(1980,2009), random.nextInt(1, 12), random.nextInt(1, 28))).build();
+            customerRepos.save(customer);
+        }
+
+        List<Product> products = new ArrayList<>();
+        for (int i = 1; i < 101; i++) {
+            Product product = Product.builder()
+                    .id(0L+i)
+                    .name(faker.commerce().productName())
+                    .price(Double.valueOf(faker.commerce().price()))
+                    .description(faker.weather().description())
+                    .build();
+            products.add(product);
+            productRepo.save(product);
+        }
+        List<Status> status = Arrays.stream(Status.values()).toList();
+
+        Order order;
+        for (int i = 1; i < 61; i++) {
+            order = Order.builder()
+                    .id(0L+i)
+                    .customerId(random.nextLong(1, 100))
+                    .status(status.get(random.nextInt(0, 2)))
+                    .products(List.of(products.get(random.nextInt(1, 100)),
+                            products.get(random.nextInt(1, 100)),
+                            products.get(random.nextInt(1, 100)),
+                            products.get(random.nextInt(1, 100)))).build();
+            order.setTotalPrice();
+            orderRepository.save(order);
+        }

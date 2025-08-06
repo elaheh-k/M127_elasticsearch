@@ -27,11 +27,11 @@ public abstract class BaseDocument implements Persistable<Long> {
     @Field(type = FieldType.Keyword)
     private Long id;
 
-    @Field(type = FieldType.Date, format = DateFormat.date_hour_minute_second_millis)
+    @Field(type = FieldType.Date, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS")
     @CreatedDate
     private LocalDateTime creationDate;
 
-    @Field(type = FieldType.Date, format = DateFormat.date_hour_minute_second_millis)
+    @Field(type = FieldType.Date, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS")
     @LastModifiedBy
     private LocalDateTime modificationDate;
 
