@@ -1,6 +1,9 @@
 package ir.maktabsharif127.elasticsearch;
 
 import com.github.javafaker.Faker;
+import ir.maktabsharif127.elasticsearch.repository.CustomOrderRepository;
+import ir.maktabsharif127.elasticsearch.repository.CustomerRepository;
+import ir.maktabsharif127.elasticsearch.repository.OrderRepository;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;

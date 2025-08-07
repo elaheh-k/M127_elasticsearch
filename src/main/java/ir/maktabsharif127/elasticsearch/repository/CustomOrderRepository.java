@@ -9,16 +9,13 @@ import java.util.Map;
 
 public interface CustomOrderRepository {
 
-    Aggregate avgTotalPrice() throws IOException;
+    Double avgTotalPrice();
 
-    Long numberOfExpensiveOrders(Double threshold) throws IOException;
+    Long numberOfExpensiveOrders(Double threshold);
 
-    Map<String, Long> numberOfOrdersByProductName() throws IOException;
+    Map<String, Long> numberOfOrdersByProductName();
 
     List<Order> filter(Long customerId, String productName);
 
-    Long countOrderBySql() throws IOException;
-
-
-
+    Long countOrderBySql();
 }

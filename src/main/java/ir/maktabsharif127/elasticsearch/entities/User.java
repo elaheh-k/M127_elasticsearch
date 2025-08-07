@@ -11,7 +11,7 @@ import org.springframework.data.elasticsearch.annotations.FieldType;
 @SuperBuilder
 @Setter
 @Getter
-@ToString
+@ToString(callSuper = true)
 public abstract class User extends BaseDocument{
 
     @Field(type = FieldType.Text)

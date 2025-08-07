@@ -10,5 +10,5 @@ import java.util.Optional;
 @NoRepositoryBean
 public interface UserRepository<T extends User> extends BaseRepository<T> {
 
-    Optional<Customer> findByUsernameAndPassword(String username, String password);
+    Optional<T> findByUsernameAndPassword(String username, String password);
 }
