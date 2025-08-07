@@ -6,6 +6,7 @@ import lombok.experimental.SuperBuilder;
 import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
+import org.springframework.data.elasticsearch.annotations.Setting;
 
 import java.util.List;
 
@@ -17,6 +18,7 @@ import java.util.List;
 @Document(indexName = "orders")
 @ToString
 @JsonIgnoreProperties(ignoreUnknown = true)
+@Setting(shards = 3)
 public class Order extends BaseDocument {
 
     @Field(type = FieldType.Long)

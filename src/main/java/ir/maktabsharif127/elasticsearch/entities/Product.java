@@ -13,6 +13,9 @@ import org.springframework.data.elasticsearch.annotations.*;
 @ToString
 public class Product extends BaseDocument{
 
+    @Field(type = FieldType.Long)
+    private Long categoryId;
+
     @Field(type = FieldType.Keyword)
     private String name;
 

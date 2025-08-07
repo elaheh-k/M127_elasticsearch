@@ -1,7 +1,7 @@
- ConfigurableApplicationContext run = SpringApplication.run(M127ElasticsearchApplication.class, args);
-        CustomOrderRepository customOrderRepos = run.getBean(CustomOrderRepository.class);
+CustomOrderRepository customOrderRepos = run.getBean(CustomOrderRepository.class);
         OrderRepository orderRepository = run.getBean(OrderRepository.class);
         CustomerRepository customerRepos = run.getBean(CustomerRepository.class);
+        CategoryRepository categoryRepository = run.getBean(CategoryRepository.class);
         ProductRepository productRepo = run.getBean(ProductRepository.class);
         Random random = new Random();
 
@@ -17,10 +17,35 @@
             customerRepos.save(customer);
         }
 
+        Category category = Category.builder()
+                .id(1L)
+                .name(faker.company().industry())
+                .relation(new JoinField("baseCat", null)).build();
+        categoryRepository.save(category);
+
+        for (int i = 2; i < 5; i++) {
+            category = Category.builder()
+                    .id(0L+i)
+                    .name(faker.company().industry())
+                    .relation(new JoinField("subCat", 1)).build();
+            categoryRepository.save(category);
+        }
+
+        for (int i = 5; i < 8; i++) {
+            category = Category.builder()
+                    .id(0L+i)
+                    .name(faker.company().industry())
+                    .relation(new JoinField("subSubCat", 3))
+                    .routing(1L).build();
+            categoryRepository.save(category);
+        }
+
+
         List<Product> products = new ArrayList<>();
-        for (int i = 1; i < 101; i++) {
+        for (int i = 1; i < 25; i++) {
             Product product = Product.builder()
                     .id(0L+i)
+                    .categoryId(1L)
                     .name(faker.commerce().productName())
                     .price(Double.valueOf(faker.commerce().price()))
                     .description(faker.weather().description())
@@ -28,6 +53,31 @@
             products.add(product);
             productRepo.save(product);
         }
+
+        for (int i = 25; i < 50; i++) {
+            Product product = Product.builder()
+                    .id(0L+i)
+                    .categoryId(2L)
+                    .name(faker.commerce().productName())
+                    .price(Double.valueOf(faker.commerce().price()))
+                    .description(faker.weather().description())
+                    .build();
+            products.add(product);
+            productRepo.save(product);
+        }
+
+        for (int i = 50; i < 101; i++) {
+            Product product = Product.builder()
+                    .id(0L+i)
+                    .categoryId(6L)
+                    .name(faker.commerce().productName())
+                    .price(Double.valueOf(faker.commerce().price()))
+                    .description(faker.weather().description())
+                    .build();
+            products.add(product);
+            productRepo.save(product);
+        }
+
         List<Status> status = Arrays.stream(Status.values()).toList();
 
         Order order;
@@ -43,3 +93,4 @@
             order.setTotalPrice();
             orderRepository.save(order);
         }
+        System.out.println("Done");
